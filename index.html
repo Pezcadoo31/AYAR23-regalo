@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#170a1f">
+<title>Para Yonantzin</title>
+<meta name="claude:search" content="Un diario interactivo de cumpleaños pensado para el celular. Se abre con un candado y avanza por capítulos: textos que aparecen línea por línea, fotos tipo polaroid, cartas en sobre que se abren, una lista que se tacha y una vela que se sopla al final. Estética oscura en ciruela y rosa, con costuras, murciélagos escondidos y letra manuscrita.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="lipsSym" viewBox="0 0 300 150">
+    <!-- labio superior -->
+    <path d="M8 80C30 48 75 22 128 36C138 26 162 26 172 36C225 22 270 48 292 80C250 70 205 72 150 72C95 72 50 70 8 80Z" fill="#d92b57" stroke="#3a0d1f" stroke-width="4" stroke-linejoin="round"/>
+    <!-- labio inferior -->
+    <path d="M8 80C50 74 95 76 150 76C205 76 250 74 292 80C268 128 215 142 150 142C85 142 32 128 8 80Z" fill="#e8406a" stroke="#3a0d1f" stroke-width="4" stroke-linejoin="round"/>
+    <!-- rendija de la boca -->
+    <path d="M12 80C52 71 96 73 150 73C204 73 248 71 288 80C248 77 204 77 150 77C96 77 52 77 12 80Z" fill="#2a0a1c"/>
+    <!-- colmillos -->
+    <path d="M60 71C62 80 66 90 71 99C77 90 81 80 83 71Z" fill="#fff7ee" stroke="#3a0d1f" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M240 71C238 80 234 90 229 99C223 90 219 80 217 71Z" fill="#fff7ee" stroke="#3a0d1f" stroke-width="3" stroke-linejoin="round"/>
+    <!-- brillos y marcas -->
+    <path d="M112 42C122 37 136 36 146 39" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M104 126C128 134 172 134 196 126" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M40 66l6 3M254 69l6-3M82 48l5 5M218 53l5-5" stroke="#3a0d1f" stroke-opacity=".55" stroke-width="2.5" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<canvas id="sparks" aria-hidden="true"></canvas>
+<button id="soundBtn" type="button" aria-label="Sonido" hidden>
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+    <path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/>
+    <path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <path class="mute" d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+</button>
+<div id="ytHost" aria-hidden="true"></div>
+
+<main id="book">
+
+  <!-- PORTADA -->
+  <section class="chapter cover is-current" data-cover>
+    <div class="cover-card">
+      <p class="stamp">Para Yonantzin</p>
+      <h1>Mi <em>Draculaura</em></h1>
+      <p class="handwritten">así te fui descubriendo, capítulo por capítulo</p>
+      <button class="lock" id="openBtn" type="button" aria-label="Abrir el diario">
+        <svg viewBox="0 0 48 56" width="54" height="62" aria-hidden="true">
+          <path d="M14 24v-7a10 10 0 0 1 20 0v7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          <rect x="6" y="24" width="36" height="28" rx="6" fill="currentColor"/>
+          <circle cx="24" cy="36" r="3.6" fill="#170a1f"/>
+          <rect x="22.4" y="37" width="3.2" height="8" rx="1.6" fill="#170a1f"/>
+        </svg>
+        <span>Toca para abrir</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- CAPITULO 1 -->
+  <section class="chapter" data-n="1">
+    <header class="ch-head">
+      <span class="ch-num">Capítulo 1</span>
+      <h2>Te conocí yo o me conociste tú?....</h2>
+    </header>
+
+    <div class="ln choice" data-gate>
+      <button class="choice-btn" type="button"><svg class="lips" viewBox="0 0 300 150" aria-hidden="true"><use href="#lipsSym"/></svg><span>Tú me conociste</span></button>
+      <button class="choice-btn" type="button"><svg class="lips" viewBox="0 0 300 150" aria-hidden="true"><use href="#lipsSym"/></svg><span>Yo te conocí</span></button>
+      <p class="handwritten choice-reply" hidden>Las dos respuestas llevan al mismo lugar. Ya lo sabías.</p>
+    </div>
+
+    <p class="ln">Honestamente, ya no sé quién conoció a quién.</p>
+    <p class="ln">Yo solo quería ser amable. Eso fue todo lo que pensé esa noche.<br>Tú te acercaste, y quizá viste algo que yo todavía no estaba viendo.</p>
+    <p class="ln">Llegué con una preocupación en la cabeza. Terminé agradeciéndote algo que ni sabía que necesitaba.</p>
+    <p class="ln big">Una noche cualquiera, una plática sencilla, y ya no fue cualquiera.</p>
+  </section>
+
+  <!-- CAPITULO 2 -->
+  <section class="chapter" data-n="2">
+    <button class="bat" type="button" style="top:14%;right:6%" data-msg="Shh. Esto era un secreto." aria-label="Algo escondido"></button>
+    <header class="ch-head">
+      <span class="ch-num">Capítulo 2</span>
+      <h2>La conocí como Draculaura</h2>
+    </header>
+
+    <div class="ln stamp-row"><span class="stamp">17 · OCT · 2026</span><span class="stamp">Xolo Club</span></div>
+
+    <figure class="ln polaroid tilt-l reveal blurred" data-file="cap2-xolo.jpg">
+      <div class="tape"></div>
+      <img src="assets/fotos/cap2-xolo.jpg" alt="Foto de la noche en que nos conocimos">
+      <figcaption class="handwritten">toca la foto</figcaption>
+      <div class="ph">foto pendiente<br><small>cap2-xolo.jpg</small></div>
+    </figure>
+
+    <p class="ln">Te conocí como Draculaura.</p>
+    <p class="ln">Que conste que no me clavaste los colmillos ni te llevaste mi sangre. Fue peor: me quedé mirando tus ojos y, sin darme cuenta, dejé que te quedaras con un pedacito de mi alma.</p>
+    <p class="ln">Las vampiras roban sangre. Tú te quedaste con mi atención, y eso se nota más.</p>
+    <p class="ln big">Todavía no sé si me hechizaste o si yo solo me dejé. Prefiero no investigarlo.</p>
+  </section>
+
+  <!-- CAPITULO 3 -->
+  <section class="chapter" data-n="3">
+    <header class="ch-head">
+      <span class="ch-num">Capítulo 3</span>
+      <h2>Me alimentaste</h2>
+    </header>
+
+    <div class="ln stamp-row"><span class="stamp">Primera salida</span><span class="stamp">24 · OCT · 2026</span><span class="stamp">MargAlitas</span></div>
+
+    <p class="ln">Cuando nos conocimos casi no alcanzamos a hablar. La primera salida arregló eso.</p>
+    <p class="ln">Y quiero darte las gracias por algo: tú lo planeaste todo. Elegiste el lugar, me llevaste a comer a MargAlitas, y yo solo tuve que llegar. Se nota cuando alguien se toma el tiempo de pensar un plan así, y yo lo noté.</p>
+    <p class="ln">Platicamos de una manera tan fácil que ni sentí pasar el tiempo.</p>
+
+    <div class="ln evidence">
+      <span class="ev-tag">Evidencia #1</span>
+      <p>Papas a la francesa con queso amarillo fundido y tocino.</p>
+      <small class="handwritten">cortesía de ti</small>
+    </div>
+
+    <p class="ln">Y además me alimentaste.</p>
+
+    <figure class="ln polaroid tilt-r blankframe">
+      <div class="tape"></div>
+      <div class="blank"><span class="handwritten">no tengo foto de ese día</span></div>
+      <figcaption class="handwritten">24 de octubre</figcaption>
+    </figure>
+
+    <p class="ln">Y te pido perdón por eso: estaba tan nervioso de verte que ni siquiera podía dejar de mirarte, y no se me ocurrió sacar el celular.</p>
+    <p class="ln big">Me acuerdo de las papas, pero me acuerdo más de ti viéndome mientras las compartíamos. El queso fue buen pretexto. La compañía fue lo mejor.</p>
+  </section>
+
+  <!-- CAPITULO 4 -->
+  <section class="chapter" data-n="4">
+    <header class="ch-head">
+      <span class="ch-num">Capítulo 4</span>
+      <h2>Lo que quieres lograr</h2>
+    </header>
+
+    <p class="ln">Mientras platicábamos fui descubriendo lo que sueñas, y a mí me encantó escucharlo. Esto es lo que me gustaría ver:</p>
+
+    <div class="ln dreams">
+      <button class="dream" type="button"><span class="front">Ibiza</span><span class="back">Verte viajar a Ibiza.</span></button>
+      <button class="dream" type="button"><span class="front">Tu hogar</span><span class="back">Verte compartir tu propio hogar con una mascota.</span></button>
+      <button class="dream" type="button"><span class="front">Viajes</span><span class="back">Verte viajar y conocer lugares nuevos.</span></button>
+      <button class="dream" type="button"><span class="front">Tu casa</span><span class="back">Verte tener tu propia casa.</span></button>
+      <button class="dream" type="button"><span class="front">Eventos</span><span class="back">Verte ir a eventos y vivir las experiencias que disfrutas.</span></button>
+      <button class="dream" type="button"><span class="front">Tu auto</span><span class="back">Verte manejar tu propio auto deportivo.</span></button>
+      <button class="dream wide" type="button"><span class="front">Tus gatos</span><span class="back">Verte darles la mejor vida posible a Jimmy, a Lucky y a todos tus gatos.</span></button>
+      <p class="handwritten hint">toca cada carta</p>
+    </div>
+
+    <p class="ln">Hoy no puedo hacer realidad todo eso, y no te lo voy a prometer.</p>
+    <p class="ln">Lo que sí puedo hacer es aplaudirte, acompañarte y celebrar cada paso que des.</p>
+    <p class="ln big">Tus metas son tuyas, y me gusta ver lo lejos que quieres llegar.</p>
+  </section>
+
+  <!-- CAPITULO 5 -->
+  <section class="chapter" data-n="5">
+    <button class="bat" type="button" style="bottom:22%;left:5%" data-msg="Si estás leyendo esto, vas por buen camino." aria-label="Algo escondido"></button>
+    <header class="ch-head">
+      <span class="ch-num">Capítulo 5</span>
+      <h2>Tu mundo</h2>
+    </header>
+
+    <p class="ln">Puede que no compartamos todos los gustos. Aun así, me interesa mucho el tuyo.</p>
+    <p class="ln">Quiero aprender a disfrutar a Ariana Grande contigo.<br>Quiero ver las caricaturas y películas que te emocionan, como Monster High, y entender qué significan para ti.<br>Quiero conocer tus dibujos, tus manualidades, tus videos y la manera en que ves el arte.</p>
+    <p class="ln">Y quiero decirte lo que me parece más bonito: tu creatividad. Cómo imaginas y armas tus disfraces, y cómo les das vida.</p>
+    <p class="ln big">No necesito que compartamos todo. Me basta con verte brillar cuando me enseñas algo que te apasiona.</p>
+  </section>
+
+  <!-- CAPITULO 6 -->
+  <section class="chapter" data-n="6">
+    <header class="ch-head">
+      <span class="ch-num">Capítulo 6</span>
+      <h2>Tu sonrisa</h2>
+    </header>
+
+    <div class="ln stamp-row"><span class="stamp">Segunda salida</span><span class="stamp">21 · NOV · 2026</span></div>
+
+    <p class="ln">Me acuerdo de que todavía me sentía un poco extraño y no terminaba de agarrar confianza. Tú lograste que se me quitara.</p>
+    <p class="ln">Al principio fueron tus ojos los que me hipnotizaron. Ese día descubrí algo que me gustó todavía más: tu sonrisa y tu risa.</p>
+
+    <p class="ln">Me llevaste a una plaza con juegos. No me acuerdo cómo se llamaba el lugar, pero sí de ti disfrutando cada juego, reaccionando a todo y sumando puntos como si fuera una misión.</p>
+
+    <figure class="ln polaroid tilt-l" data-file="cap6-plaza.jpg">
+      <div class="tape"></div>
+      <img src="assets/fotos/cap6-plaza.jpg" alt="El lugar de los juegos" style="object-position:30% 50%">
+      <figcaption class="handwritten">el lugar de los juegos</figcaption>
+      <div class="ph">foto pendiente<br><small>cap6-plaza.jpg</small></div>
+    </figure>
+
+    <p class="ln">Tampoco tengo fotos de nosotros ese día. Otra vez me ganaron los nervios de verte, y lo único que me quedó fue esta foto del lugar.</p>
+
+    <div class="ln evidence">
+      <span class="ev-tag">Evidencia #2</span>
+      <p>Puntos ganados, dulces canjeados.</p>
+      <small class="handwritten">gomitas de delfín y un Panzón de Lucas, comidos afuera de tu casa</small>
+    </div>
+
+    <p class="ln big">Me di cuenta de que me estaba enganchando a querer estar más cerca de ti. Eso sí, de la buena manera.</p>
+  </section>
+
+  <!-- CAPITULO 7 -->
+  <section class="chapter" data-n="7">
+    <button class="bat" type="button" style="top:30%;right:4%" data-msg="Sigue tocando cosas. Me gusta que seas curiosa." aria-label="Algo escondido"></button>
+    <header class="ch-head">
+      <span class="ch-num">Capítulo 7</span>
+      <h2>Una noche de sorpresas</h2>
+    </header>
+
+    <div class="ln stamp-row"><span class="stamp">Tercera salida</span><span class="stamp">28 · NOV · 2026</span></div>
+
+    <p class="ln">Unos ojos y una voz pueden hacer más de lo que uno imagina.</p>
+    <p class="ln">Después de la segunda salida pasé una semana pensando cómo organizar algo para que te sintieras cómoda y segura. La noche tuvo otros planes, y ahora me da risa:</p>
+
+    <ul class="ln checklist">
+      <li><button type="button">Cambiamos varias veces el lugar donde te recogía.</button></li>
+      <li><button type="button">Tu tío me hizo un pequeño interrogatorio. Lo pasé, creo.</button></li>
+      <li><button type="button">La app de Uber no quiso iniciar el viaje, así que lo arreglamos directo con el chofer.</button></li>
+      <li><button type="button">Llegamos a la fiesta de cumpleaños de mi amigo en La Dolida, en Nápoles.</button></li>
+      <li><button type="button">Nos presentaron como pareja y ninguno de los dos corrigió a nadie.</button></li>
+      <li><button type="button">Nos tomamos tantas fotos que perdí la cuenta.</button></li>
+    </ul>
+
+    <div class="ln gallery">
+      <figure class="polaroid tilt-l" data-file="cap7-1.jpg"><div class="tape"></div><img src="assets/fotos/cap7-1.jpg" alt="Foto de la tercera salida"><div class="ph">foto pendiente<br><small>cap7-1.jpg</small></div></figure>
+      <figure class="polaroid tilt-r land" data-file="cap7-2.jpg"><div class="tape"></div><img src="assets/fotos/cap7-2.jpg" alt="Foto de la tercera salida"><div class="ph">foto pendiente<br><small>cap7-2.jpg</small></div></figure>
+      <figure class="polaroid tilt-l" data-file="cap7-3.jpg"><div class="tape"></div><img src="assets/fotos/cap7-3.jpg" alt="Foto de la tercera salida"><div class="ph">foto pendiente<br><small>cap7-3.jpg</small></div></figure>
+    </div>
+
+    <p class="ln">Nada salió como lo planeé, y fue una de mis noches favoritas.</p>
+    <p class="ln big">No imaginaba que fuera a pasar así. Pero pasó.</p>
+  </section>
+
+  <!-- CAPITULO 8 -->
+  <section class="chapter plain" data-n="8" data-theme="paper">
+    <header class="ch-head">
+      <span class="ch-num">Capítulo 8</span>
+      <h2>Algo que quería hacer para ti</h2>
+    </header>
+
+    <p class="ln">Quiero decirte algo con calma.</p>
+    <p class="ln">Para nuestra siguiente salida no cumplí mi palabra y te fallé. Lo siento. No es una excusa, solo quería que lo supieras.</p>
+    <p class="ln">Desde entonces he estado preparando esto. No soy la persona más creativa ni la mejor para hacer detalles, pero quería corresponder todo lo que has hecho por mí.</p>
+    <p class="ln">Por ti me animé a cosas que antes no habría hecho:</p>
+    <ul class="ln plainlist">
+      <li>Tener nuestra primera llamada.</li>
+      <li>Hacer algo para ti, como esto.</li>
+      <li>Imaginar que podemos seguir creando recuerdos.</li>
+    </ul>
+    <p class="ln big">No lo hice para que lo reconozcas. Lo hice porque quería que te sintieras especial.</p>
+  </section>
+
+  <!-- FINAL -->
+  <section class="chapter" data-n="9" data-final>
+    <header class="ch-head">
+      <span class="ch-num">Capítulo final</span>
+      <h2>Feliz cumpleaños</h2>
+    </header>
+
+    <div class="ln stamp-row"><span class="stamp">10 · DIC · 2026</span></div>
+
+    <figure class="ln polaroid card" data-file="final.jpg">
+      <img src="assets/fotos/final.jpg" alt="Feliz cumpleaños">
+      <div class="ph">foto pendiente<br><small>final.jpg</small></div>
+    </figure>
+
+    <p class="ln">Me alegra haberte conocido.</p>
+    <p class="ln">Me gusta descubrir quién eres.</p>
+    <p class="ln">Valoro cada momento que hemos compartido, y me emociona pensar en todo lo que todavía me falta por conocer de ti.</p>
+
+    <div class="ln candle-box" data-gate>
+      <svg class="candle" viewBox="0 0 80 130" width="80" height="130" aria-hidden="true">
+        <g class="flame"><path d="M40 6c8 12 14 20 14 31a14 14 0 0 1-28 0c0-8 5-12 8-18 2 4 4 5 6 5-1-6-1-12 0-18z" fill="#ffb347"/><path d="M40 24c4 6 7 10 7 15a7 7 0 0 1-14 0c0-4 3-7 4-10 1 2 2 3 3 3z" fill="#fff1b8"/></g>
+        <rect x="30" y="52" width="20" height="62" rx="3" fill="#ff5fa8"/>
+        <rect x="30" y="62" width="20" height="5" fill="#ffb3d6"/>
+        <rect x="30" y="78" width="20" height="5" fill="#ffb3d6"/>
+        <rect x="30" y="94" width="20" height="5" fill="#ffb3d6"/>
+        <rect x="14" y="112" width="52" height="10" rx="4" fill="#b9a3ff"/>
+      </svg>
+      <button class="blow" type="button">Sopla la vela</button>
+    </div>
+
+    <p class="ln finale" data-auto>¡Feliz cumpleaños, Yonantzin!</p>
+    <div class="ln heart-wrap">
+      <button class="heart" id="heartBtn" type="button" aria-label="Volver al inicio">
+        <svg viewBox="0 0 32 29" width="46" height="42" aria-hidden="true"><path d="M16 28C7 21 1 15.6 1 9.2 1 4.7 4.5 1.5 8.6 1.5c3 0 5.5 1.6 7.4 4.6 1.9-3 4.4-4.6 7.4-4.6C27.5 1.5 31 4.7 31 9.2 31 15.6 25 21 16 28z" fill="currentColor"/></svg>
+      </button>
+    </div>
+    <p class="bats-note handwritten" hidden>Encontraste los tres murciélagos. Quedan más cosas por descubrir juntos.</p>
+  </section>
+
+</main>
+
+<nav id="bar" hidden>
+  <button id="nextBtn" type="button">Continuar</button>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>

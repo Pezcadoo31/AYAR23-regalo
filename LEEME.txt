@@ -1,0 +1,29 @@
+PARA YONANTZIN - como revisar y publicar la pagina
+
+CONTENIDO DE LA CARPETA
+  index.html   la pagina (textos y estructura)
+  style.css    el diseno
+  app.js       las interacciones y la musica (arriba esta la configuracion)
+  assets/fotos las 6 fotos ya incluidas:
+               cap2-xolo.jpg, cap6-plaza.jpg, cap7-1.jpg, cap7-2.jpg, cap7-3.jpg, final.jpg
+  assets/audio carpeta para la cancion (opcional, ver abajo)
+
+MUSICA (app.js, bloque CONFIG, al inicio del archivo)
+  - Ahora esta configurado el video de YouTube (youtubeId). Suena en bucle desde que ella toca el candado.
+  - Si en tu celular no suena (iPhone a veces lo bloquea) o YouTube pone anuncios, usa la opcion segura:
+      1. Guarda la cancion como assets/audio/cancion.mp3
+      2. En app.js cambia  youtubeId: "WBXncmnxmAg"  por  youtubeId: ""
+  - Sin ninguna de las dos, la pagina funciona igual, sin musica y sin boton de sonido.
+
+PROBAR ANTES DE PUBLICAR
+  - Abre index.html en el navegador de tu computadora para ver los textos y las fotos.
+  - La musica de YouTube solo se puede probar cuando la pagina ya esta en internet (GitHub Pages).
+  - Con ?edit al final del link (index.html?edit) se ven marcadores donde falte alguna foto.
+
+PUBLICAR EN GITHUB PAGES (lo vemos paso a paso despues)
+  1. En GitHub crea un repositorio nuevo, publico, con un nombre que nadie pueda adivinar (ej. d7k2-regalo).
+  2. Sube todo el contenido de esta carpeta a la raiz del repositorio.
+  3. Settings > Pages > Source: "Deploy from a branch", rama main, carpeta / (root). Guarda.
+  4. En uno o dos minutos el link queda en https://TU-USUARIO.github.io/NOMBRE-DEL-REPO/
+  5. Abrelo desde tu celular, toca el candado y revisa todo (musica, fotos, corazon final) antes de enviarlo.
+  La pagina lleva noindex, asi que no sale en buscadores, pero cualquiera que tenga el link puede abrirla.
